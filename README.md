@@ -70,7 +70,7 @@ lib/
 ### Installation
 
 
-git clone https://github.com/<your-username>/employee_dashboard.git
+git remote add origin https://github.com/Napradeep/employee_dashboard.git
 cd employee_dashboard
 flutter pub get
 flutter run
