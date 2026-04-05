@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../core/widgets/not_found_page.dart';
 import '../features/auth/presentation/pages/login_page.dart';
 import '../features/auth/presentation/providers/auth_provider.dart';
 import '../features/dashboard/presentation/pages/dashboard_page.dart';
@@ -43,7 +44,7 @@ class AppRouter {
           ),
         ),
       ],
-      errorBuilder: (context, state) => _NotFoundPage(error: state.error),
+      errorBuilder: (context, state) => NotFoundPage(error: state.error),
     );
   }
 
@@ -72,30 +73,7 @@ class AppRouter {
   }
 }
 
-class _NotFoundPage extends StatelessWidget {
-  final Exception? error;
-  const _NotFoundPage({this.error});
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text('404', style: TextStyle(fontSize: 64, fontWeight: FontWeight.bold)),
-            const Text('Page not found'),
-            const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: () => context.go(AppRouter.loginPath),
-              child: const Text('Go Home'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 class _AuthRefreshNotifier extends ChangeNotifier {
   final AuthProvider authProvider;

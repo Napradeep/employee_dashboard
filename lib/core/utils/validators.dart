@@ -39,7 +39,7 @@ class AppValidators {
     if (RegExp(r'(.)\1\1').hasMatch(value)) {
       return 'Cannot contain 3 repeated characters (e.g., "aaa")';
     }
-    
+
     final commonPasswords = ['12345678', 'password', 'qwerty', '123456789'];
     if (commonPasswords.contains(value.toLowerCase())) {
       return 'Password is too common';
@@ -47,7 +47,8 @@ class AppValidators {
 
     if (email != null && email.isNotEmpty) {
       final emailPrefix = email.split('@').first;
-      if (value.toLowerCase() == email.toLowerCase() || value.toLowerCase() == emailPrefix.toLowerCase()) {
+      if (value.toLowerCase() == email.toLowerCase() ||
+          value.toLowerCase() == emailPrefix.toLowerCase()) {
         return 'Password cannot be same as email/username';
       }
     }

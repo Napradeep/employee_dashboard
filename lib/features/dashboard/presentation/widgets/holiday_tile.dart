@@ -14,8 +14,19 @@ class HolidayTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final typeColor = _typeColor(holiday.type);
     final months = [
-      '', 'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
-      'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC',
+      '',
+      'JAN',
+      'FEB',
+      'MAR',
+      'APR',
+      'MAY',
+      'JUN',
+      'JUL',
+      'AUG',
+      'SEP',
+      'OCT',
+      'NOV',
+      'DEC',
     ];
 
     return Animate(

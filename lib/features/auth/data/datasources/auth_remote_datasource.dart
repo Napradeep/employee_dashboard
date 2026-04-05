@@ -5,7 +5,7 @@ abstract class AuthRemoteDataSource {
   Future<UserModel> login({required String email, required String password});
 }
 
-/// Mock implementation — replace with real Dio calls for production.
+/// Mock implementation 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   // final DioClient _client;
   // AuthRemoteDataSourceImpl(this._client);

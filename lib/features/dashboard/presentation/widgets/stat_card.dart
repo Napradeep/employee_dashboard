@@ -9,7 +9,7 @@ class StatCard extends StatelessWidget {
   final String subtitle;
   final IconData icon;
   final LinearGradient gradient;
-  final int animationDelay; // in milliseconds
+  final int animationDelay;
 
   const StatCard({
     super.key,
@@ -59,7 +59,8 @@ class StatCard extends StatelessWidget {
               padding: const EdgeInsets.all(AppDimensions.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min, // Fits the flexible content height without overflowing
+                mainAxisSize: MainAxisSize
+                    .min, // Fits the flexible content height without overflowing
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -84,7 +85,9 @@ class StatCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: AppDimensions.lg), // Replaced spacer for flexible text flowing
+                  const SizedBox(
+                      height: AppDimensions
+                          .lg), // Replaced spacer for flexible text flowing
                   Text(
                     value,
                     style: const TextStyle(
@@ -126,7 +129,7 @@ class StatCard extends StatelessWidget {
   }
 }
 
-/// Fully responsive Wrap of StatCards instead of hardcoded ListView
+
 class StatCardRow extends StatelessWidget {
   final List<StatCardData> cards;
 
@@ -135,7 +138,8 @@ class StatCardRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppDimensions.screenPaddingH),
+      padding:
+          const EdgeInsets.symmetric(horizontal: AppDimensions.screenPaddingH),
       child: LayoutBuilder(
         builder: (context, constraints) {
           int crossAxisCount = 2;
@@ -144,7 +148,9 @@ class StatCardRow extends StatelessWidget {
           } else if (constraints.maxWidth > 550) {
             crossAxisCount = 3;
           }
-          final width = (constraints.maxWidth - (AppDimensions.cardSpacing * (crossAxisCount - 1))) / crossAxisCount;
+          final width = (constraints.maxWidth -
+                  (AppDimensions.cardSpacing * (crossAxisCount - 1))) /
+              crossAxisCount;
 
           return Wrap(
             spacing: AppDimensions.cardSpacing,
